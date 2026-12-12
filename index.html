@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Health Calculators: Water, BMI, Calories, Sleep, Fasting | DailyHealthLeaf</title>
+<meta name="description" content="Free, simple health calculators: daily water intake, BMI, calories (TDEE), sleep cycles and intermittent fasting. No sign-up, works offline. By DailyHealthLeaf.com.">
+<link rel="canonical" href="https://funtech167.github.io/health-calculators/">
+<meta property="og:title" content="Free Health Calculators by DailyHealthLeaf.com">
+<meta property="og:description" content="Water intake, BMI, calories, sleep and fasting calculators. Free, private, works offline.">
+<meta property="og:type" content="website">
+<style>
+  :root { --green:#2D6A4F; --dark:#1A2E1A; --amber:#E9A319; --cream:#FFFBF0; --line:#e3e8e4; }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--dark); background:#f6f8f6; }
+  header { background:var(--green); color:#fff; padding:28px 16px 22px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; line-height:1.25; }
+  header p { margin:0; opacity:.92; }
+  header a { color:#fff; font-weight:600; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 14px; }
+  [role="tab"] { flex:1 1 120px; border:2px solid var(--green); background:#fff; color:var(--green); padding:9px 8px; border-radius:10px; font-weight:600; font-size:.95rem; font-family:inherit; cursor:pointer; }
+  [role="tab"][aria-selected="true"] { background:var(--green); color:#fff; }
+  section.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }
+  section.card h2 { margin:0 0 4px; color:var(--green); font-size:1.35rem; }
+  .lead { margin:0 0 14px; color:#3d4f43; }
+  label { display:block; font-weight:600; margin:10px 0 4px; }
+  input[type=number], input[type=time], select { width:100%; padding:10px; border:1px solid #c9d3cc; border-radius:8px; font:inherit; background:#fff; }
+  .row { display:flex; gap:10px; } .row > div { flex:1; }
+  .units { display:flex; gap:14px; margin:4px 0; } .units label { display:inline; font-weight:500; margin:0; }
+  button.go { margin-top:16px; width:100%; padding:12px; border:0; border-radius:10px; background:var(--amber); color:var(--dark); font-weight:700; font-size:1.05rem; font-family:inherit; cursor:pointer; }
+  button.go:hover { filter:brightness(.95); }
+  .out { margin-top:16px; background:var(--cream); border:2px solid var(--amber); border-radius:12px; padding:14px 16px; }
+  .out p { margin:6px 0; }
+  .big { font-size:1.45rem; font-weight:700; color:var(--green); }
+  .tip { font-size:.92rem; color:#4a5a50; }
+  .err { color:#b42318; font-weight:600; }
+  .pill { display:inline-block; font-size:.8rem; padding:2px 10px; border-radius:99px; vertical-align:middle; color:#fff; }
+  .green{background:#2D6A4F}.blue{background:#2b6cb0}.amber{background:#b7791f}.red{background:#c53030}
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:.95rem; }
+  th, td { text-align:left; padding:6px 4px; border-bottom:1px solid #eadfc4; } td:last-child, th:last-child { text-align:right; }
+  ol.times { margin:6px 0; padding-left:22px; }
+  .more a { color:var(--green); font-weight:700; }
+  .note { margin:18px 0; padding:12px 14px; border-left:4px solid var(--amber); background:#fff; border-radius:6px; font-size:.92rem; }
+  footer { text-align:center; padding:20px 16px 34px; font-size:.92rem; color:#4a5a50; }
+  footer a { color:var(--green); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Free Health Calculators</h1>
+  <p>Simple tools by <a href="https://dailyhealthleaf.com/">DailyHealthLeaf.com</a>. No sign-up. Nothing leaves your device.</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist" aria-label="Calculators">
+    <button role="tab" data-tab="water" aria-selected="true">💧 Water</button>
+    <button role="tab" data-tab="bmi" aria-selected="false">⚖️ BMI</button>
+    <button role="tab" data-tab="calories" aria-selected="false">🔥 Calories</button>
+    <button role="tab" data-tab="sleep" aria-selected="false">😴 Sleep</button>
+    <button role="tab" data-tab="fasting" aria-selected="false">⏱️ Fasting</button>
+  </div>
+
+  <!-- 1. Water -->
+  <section class="card" id="panel-water" role="tabpanel">
+    <h2>Daily Water Intake Calculator</h2>
+    <p class="lead">Find out about how much water to drink each day.</p>
+    <form id="w-form">
+      <div class="units"><label><input type="radio" name="w-unit" value="metric" checked> kg</label><label><input type="radio" name="w-unit" value="imperial"> lb</label></div>
+      <div class="w-metric"><label for="w-kg">Your weight (kg)</label><input id="w-kg" type="number" min="25" max="300" step="0.1" placeholder="e.g. 70"></div>
+      <div class="w-imperial" hidden><label for="w-lb">Your weight (lb)</label><input id="w-lb" type="number" min="55" max="660" step="0.1" placeholder="e.g. 154"></div>
+      <label for="w-exercise">Exercise per day (minutes)</label><input id="w-exercise" type="number" min="0" max="600" value="0">
+      <label for="w-climate">Weather where you live</label>
+      <select id="w-climate"><option value="1">Mild or cool</option><option value="1.1">Warm</option><option value="1.2">Hot or very humid</option></select>
+      <label for="w-life">Pregnant or breastfeeding?</label>
+      <select id="w-life"><option value="0">No</option><option value="300">Pregnant</option><option value="700">Breastfeeding</option></select>
+      <button class="go" type="submit">Calculate water</button>
+    </form>
+    <div class="out" id="w-out" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 2. BMI -->
+  <section class="card" id="panel-bmi" role="tabpanel" hidden>
+    <h2>BMI Calculator</h2>
+    <p class="lead">Check your Body Mass Index and a healthy weight range for your height (adults).</p>
+    <form id="b-form">
+      <div class="units"><label><input type="radio" name="b-unit" value="metric" checked> cm / kg</label><label><input type="radio" name="b-unit" value="imperial"> ft / lb</label></div>
+      <div class="b-metric row"><div><label for="b-cm">Height (cm)</label><input id="b-cm" type="number" step="0.1" placeholder="e.g. 170"></div><div><label for="b-kg">Weight (kg)</label><input id="b-kg" type="number" step="0.1" placeholder="e.g. 70"></div></div>
+      <div class="b-imperial row" hidden><div><label for="b-ft">Height (ft)</label><input id="b-ft" type="number" placeholder="5"></div><div><label for="b-in">(in)</label><input id="b-in" type="number" step="0.1" placeholder="7"></div><div><label for="b-lb">Weight (lb)</label><input id="b-lb" type="number" step="0.1" placeholder="154"></div></div>
+      <button class="go" type="submit">Calculate BMI</button>
+    </form>
+    <div class="out" id="b-out" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 3. Calories -->
+  <section class="card" id="panel-calories" role="tabpanel" hidden>
+    <h2>Daily Calorie Calculator</h2>
+    <p class="lead">Estimate how many calories your body uses each day (TDEE).</p>
+    <form id="c-form">
+      <div class="units"><label><input type="radio" name="c-unit" value="metric" checked> cm / kg</label><label><input type="radio" name="c-unit" value="imperial"> ft / lb</label></div>
+      <div class="row"><div><label for="c-age">Age</label><input id="c-age" type="number" min="18" max="100" placeholder="e.g. 35"></div><div><label for="c-sex">Sex</label><select id="c-sex"><option value="female">Female</option><option value="male">Male</option></select></div></div>
+      <div class="c-metric row"><div><label for="c-cm">Height (cm)</label><input id="c-cm" type="number" step="0.1" placeholder="e.g. 165"></div><div><label for="c-kg">Weight (kg)</label><input id="c-kg" type="number" step="0.1" placeholder="e.g. 65"></div></div>
+      <div class="c-imperial row" hidden><div><label for="c-ft">Height (ft)</label><input id="c-ft" type="number" placeholder="5"></div><div><label for="c-in">(in)</label><input id="c-in" type="number" step="0.1" placeholder="5"></div><div><label for="c-lb">Weight (lb)</label><input id="c-lb" type="number" step="0.1" placeholder="143"></div></div>
+      <label for="c-activity">How active are you?</label>
+      <select id="c-activity">
+        <option value="1.2">Mostly sitting, little exercise</option>
+        <option value="1.375" selected>Light exercise 1 to 3 days a week</option>
+        <option value="1.55">Exercise 3 to 5 days a week</option>
+        <option value="1.725">Hard exercise 6 to 7 days a week</option>
+        <option value="1.9">Very hard exercise or a physical job</option>
+      </select>
+      <button class="go" type="submit">Calculate calories</button>
+    </form>
+    <div class="out" id="c-out" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 4. Sleep -->
+  <section class="card" id="panel-sleep" role="tabpanel" hidden>
+    <h2>Sleep Cycle Calculator</h2>
+    <p class="lead">Find a bedtime or wake-up time that fits 90-minute sleep cycles.</p>
+    <form id="s-form">
+      <label for="s-mode">What do you want to know?</label>
+      <select id="s-mode"><option value="wake">When should I go to bed?</option><option value="bed">When should I wake up?</option></select>
+      <label for="s-time" id="s-time-label">I want to wake up at</label><input id="s-time" type="time" value="07:00">
+      <label for="s-onset">Minutes it takes you to fall asleep</label><input id="s-onset" type="number" min="0" max="120" value="15">
+      <button class="go" type="submit">Find my times</button>
+    </form>
+    <div class="out" id="s-out" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 5. Fasting -->
+  <section class="card" id="panel-fasting" role="tabpanel" hidden>
+    <h2>Intermittent Fasting Calculator</h2>
+    <p class="lead">Pick a plan and your first meal time to see your eating window.</p>
+    <form id="f-form">
+      <label for="f-plan">Fasting plan</label>
+      <select id="f-plan">
+        <option value="12:12">12:12 (gentle start)</option>
+        <option value="14:10">14:10 (beginner)</option>
+        <option value="16:8" selected>16:8 (most popular)</option>
+        <option value="18:6">18:6</option>
+        <option value="20:4">20:4</option>
+      </select>
+      <label for="f-start">Time of your first meal</label><input id="f-start" type="time" value="12:00">
+      <button class="go" type="submit">Show my schedule</button>
+    </form>
+    <div class="out" id="f-out" hidden aria-live="polite"></div>
+  </section>
+
+  <p class="note"><b>Not medical advice.</b> These tools give general estimates for healthy adults. They cannot know your full health story.
+  Talk to a doctor before big changes to your diet, water, sleep or exercise, especially if you are pregnant, have a health condition or take medicine.</p>
+</main>
+
+<footer>
+  Made by <a href="https://dailyhealthleaf.com/">DailyHealthLeaf.com</a> &middot;
+  <a href="https://dailyhealthleaf.com/health-tools/">More free health tools</a> &middot;
+  <a href="https://github.com/funtech167/health-calculators">Source on GitHub</a> (MIT)
+</footer>
+
+<script src="health-calc.js"></script>
+</body>
+</html>
