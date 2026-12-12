@@ -54,3 +54,4 @@ These tools give general estimates for healthy adults. They are for learning onl
 ## License
 
 MIT. Free to use, change and share. A link back to [DailyHealthLeaf.com](https://dailyhealthleaf.com/) is kindly appreciated.
+
