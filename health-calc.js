@@ -60,7 +60,7 @@
   function water() {
     var kg = weightKg('w');
     if (!kg || kg < 25 || kg > 300) return error('w-out', 'Please enter a weight between 25 and 300 kg (55 to 660 lb).');
-    var exercise = num('w-exercise') || 0;
+    var exercise = Math.min(Math.max(num('w-exercise') || 0, 0), 600);
     var climate = parseFloat($('w-climate').value);
     var extra = parseFloat($('w-life').value);
 
@@ -115,20 +115,21 @@
     var kg = weightKg('c'), cm = heightCm('c'), age = num('c-age');
     var sex = $('c-sex').value;
     var act = parseFloat($('c-activity').value);
-    if (!kg || !cm || !age || age < 18 || age > 100) {
-      return error('c-out', 'Please fill in age (18 to 100), height and weight.');
+    if (!kg || !cm || !age || age < 18 || age > 100 || cm < 100 || cm > 250 || kg < 30 || kg > 300) {
+      return error('c-out', 'Please fill in age (18 to 100), height (100 to 250 cm) and weight (30 to 300 kg).');
     }
     var bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === 'male' ? 5 : -161);
     var tdee = bmr * act;
     var floor = sex === 'male' ? 1500 : 1200;
     var lose = Math.max(tdee - 500, floor);
+    var loseText = lose < tdee ? fmt(lose) : 'Not advised without a doctor';
     var gain = tdee + 300;
 
     show('c-out',
       '<p class="big">' + fmt(tdee) + ' calories a day</p>' +
       '<p>This is about what you burn in a normal day, so eating this much keeps your weight steady.</p>' +
       '<table><tr><th>Goal</th><th>Calories a day</th></tr>' +
-      '<tr><td>Lose weight slowly (about 0.5 kg / 1 lb a week)</td><td>' + fmt(lose) + '</td></tr>' +
+      '<tr><td>Lose weight slowly (about 0.5 kg / 1 lb a week)</td><td>' + loseText + '</td></tr>' +
       '<tr><td>Keep the same weight</td><td>' + fmt(tdee) + '</td></tr>' +
       '<tr><td>Gain weight slowly</td><td>' + fmt(gain) + '</td></tr>' +
       '<tr><td>Body at full rest (BMR)</td><td>' + fmt(bmr) + '</td></tr></table>' +
@@ -154,7 +155,7 @@
     var mode = $('s-mode').value;
     var t = parseTime($('s-time').value);
     var onset = num('s-onset');
-    if (onset === null) onset = 15;
+    if (onset === null || onset < 0 || onset > 120) onset = 15;
     if (t === null) return error('s-out', 'Please pick a time.');
 
     var rows = '', cycles = [6, 5, 4];
